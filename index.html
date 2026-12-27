@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio Chân Dung 3D: Mặt &amp; Bàn Tay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D Viewport -->
+      <canvas id="three-canvas"></canvas>
+
+      <!-- Top Header -->
+      <header class="hud-header">
+        <div class="brand">
+          <div class="brand-dot"></div>
+          <div>
+            <h1>STUDIO CHÂN DUNG 3D</h1>
+            <p class="subtitle">Mặt người &amp; bàn tay thực tế · D:\hand-face-3d</p>
+          </div>
+        </div>
+
+        <div class="status-group">
+          <div class="status-pill" id="mode-badge">
+            <span class="pill-dot"></span>
+            <span id="mode-text">Chân dung mẫu 3D</span>
+          </div>
+          <div class="status-pill mono" id="fps-badge">FPS: --</div>
+        </div>
+      </header>
+
+      <!-- Left Control Panel -->
+      <aside class="hud-panel">
+        <section class="panel-section">
+          <h3>Quét mặt &amp; tay thực tế</h3>
+          <button id="btn-camera" class="btn btn-primary">
+            <span id="btn-camera-label">Bật Camera Quét Mặt Thật</span>
+          </button>
+          <button id="btn-demo" class="btn btn-secondary">
+            Xem chân dung mẫu
+          </button>
+        </section>
+
+        <section class="panel-section">
+          <h3>Chất liệu mô hình</h3>
+          <div class="chip-grid" id="style-chips">
+            <button class="chip active" data-style="realistic">Người thật</button>
+            <button class="chip" data-style="marble">Tượng đá</button>
+            <button class="chip" data-style="metal">Kim loại</button>
+            <button class="chip" data-style="wireframe">Khung lưới</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3>Ánh sáng &amp; bối cảnh</h3>
+          <div class="chip-row" id="lighting-chips">
+            <button class="chip active" data-light="studio">Studio</button>
+            <button class="chip" data-light="golden">Nắng chiều</button>
+            <button class="chip" data-light="cinema">Điện ảnh</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3>Chụp &amp; Điều khiển</h3>
+          <div class="btn-row">
+            <button id="btn-freeze" class="btn btn-accent">
+              Đóng băng 3D
+            </button>
+            <button id="btn-reset-cam" class="btn btn-ghost">
+              Góc chính diện
+            </button>
+          </div>
+          <div class="toggles">
+            <label class="toggle">
+              <input type="checkbox" id="toggle-face" checked />
+              <span>Hiển thị khuôn mặt</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-hands" checked />
+              <span>Hiển thị bàn tay</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-mirror" checked />
+              <span>Lật gương (Mirror)</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-env" checked />
+              <span>Hiện bối cảnh Studio</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3>Xuất file 3D</h3>
+          <div class="btn-row">
+            <button id="btn-export-glb" class="btn btn-secondary">Xuất .GLB</button>
+            <button id="btn-export-png" class="btn btn-secondary">Chụp .PNG</button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Bottom-Right Camera Preview PiP -->
+      <div class="camera-pip" id="camera-pip">
+        <div class="pip-header">
+          <span id="pip-status">CAMERA PREVIEW</span>
+          <button id="btn-toggle-pip" class="pip-btn" title="Thu gọn / Mở rộng">—</button>
+        </div>
+        <div class="pip-body">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="overlay-canvas"></canvas>
+          <div class="pip-placeholder" id="pip-placeholder">
+            <p>Chưa bật camera.<br />Bấm <strong>Bật Camera Quét Mặt Thật</strong> để áp trực tiếp khuôn mặt của bạn lên mô hình 3D.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Telemetry Bar -->
+      <footer class="hud-footer mono">
+        <div>Mặt: <span id="stat-face">Chân dung mẫu</span></div>
+        <div>Tay: <span id="stat-hands">2 bàn tay mẫu</span></div>
+        <div>Gợi ý: <span id="stat-msg">Kéo chuột để xoay 360°, cuộn để zoom gần mặt.</span></div>
+      </footer>
+
+      <!-- Toast -->
+      <div class="toast hidden" id="toast"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
